@@ -34,9 +34,9 @@ Rather than writing the shortest solution possible, the goal is to write code th
 * Integer and string conversion utilities
 * Dynamic string manipulation
 * Generic singly linked list implementation
-* Static library generation (`libft.a`)
-* Fully documented source code
-* Examples included inside source files
+* Static library target (`libft.a`) as part of the expected project structure
+* Documented API and function reference
+* Function reference documented below
 
 ---
 
@@ -126,24 +126,86 @@ Functions:
 
 ---
 
+## Function Reference
+
+### Character Classification
+
+* `ft_isalpha` - Returns non-zero when the input is an ASCII letter.
+* `ft_isdigit` - Returns non-zero when the input is an ASCII digit.
+* `ft_isalnum` - Returns non-zero when the input is a letter or digit.
+* `ft_isascii` - Returns non-zero when the input is within the ASCII range.
+* `ft_isprint` - Returns non-zero when the input is a printable ASCII character.
+
+### String Length and Search
+
+* `ft_strlen` - Counts characters until the terminating `\0`.
+* `ft_strlcpy` - Copies a source string into a bounded destination buffer.
+* `ft_strlcat` - Appends a source string to a bounded destination buffer.
+* `ft_strchr` - Returns the first occurrence of a character in a string.
+* `ft_strrchr` - Returns the last occurrence of a character in a string.
+* `ft_strncmp` - Compares two strings up to a given number of bytes.
+* `ft_strnstr` - Locates a substring inside a bounded portion of another string.
+* `ft_strdup` - Allocates and duplicates a string.
+
+### Memory
+
+* `ft_memset` - Fills a memory area with a byte value.
+* `ft_bzero` - Sets a memory area to zero.
+* `ft_memcpy` - Copies bytes between non-overlapping memory areas.
+* `ft_memmove` - Copies bytes between overlapping or non-overlapping memory areas.
+* `ft_memchr` - Searches a memory area for a byte.
+* `ft_memcmp` - Compares two memory areas byte by byte.
+* `ft_calloc` - Allocates zero-initialised memory with overflow protection.
+
+### Character Conversion
+
+* `ft_toupper` - Converts a lowercase ASCII letter to uppercase.
+* `ft_tolower` - Converts an uppercase ASCII letter to lowercase.
+
+### Conversion
+
+* `ft_atoi` - Converts the initial numeric portion of a string into an `int`.
+
+### Additional String Utilities
+
+* `ft_substr` - Extracts a substring from a given string.
+* `ft_strjoin` - Concatenates two strings into a newly allocated result.
+* `ft_strtrim` - Removes leading and trailing characters that belong to a set.
+* `ft_split` - Splits a string into an array of substrings using a delimiter.
+* `ft_itoa` - Converts an integer to a newly allocated string.
+* `ft_strmapi` - Builds a new string by applying a function to each character.
+* `ft_striteri` - Applies a function in place to every character of a string.
+* `ft_putchar_fd` - Writes one character to a file descriptor.
+* `ft_putstr_fd` - Writes a string to a file descriptor.
+* `ft_putendl_fd` - Writes a string followed by a newline to a file descriptor.
+* `ft_putnbr_fd` - Writes an integer to a file descriptor.
+
+### Linked List API
+
+* `ft_lstnew` - Creates a new list node with the provided content.
+* `ft_lstadd_front` - Adds a node at the beginning of a list.
+* `ft_lstsize` - Counts the number of nodes in a list.
+* `ft_lstlast` - Returns the last node in a list.
+* `ft_lstadd_back` - Adds a node at the end of a list.
+* `ft_lstdelone` - Frees one node and its content.
+* `ft_lstclear` - Frees a list and every node that follows it.
+* `ft_lstiter` - Applies a function to each node content.
+* `ft_lstmap` - Builds a transformed copy of a list.
+
+---
+
 # 🛠 Building
 
-Compile the library:
+This repository currently contains the implementation files and a dedicated test suite under the `tests/` directory. There is no root Makefile in this snapshot, so the library is not built by a default `make` target yet.
 
-```bash
-make
+The test harness is organised under:
+
+```text
+tests/Makefile
+tests/mains/
 ```
 
-Useful Makefile targets:
-
-```bash
-make
-make clean
-make fclean
-make re
-```
-
-The generated library is:
+Once the build rules for the library are added, the expected output artifact will be:
 
 ```text
 libft.a
@@ -174,7 +236,9 @@ Whenever available, the manual pages should always be considered the primary sou
 
 # 🔍 Testing
 
-Most source files contain commented examples that can be enabled quickly during development.
+The repository includes detailed test sources under `tests/mains/detailed/` and a test harness in `tests/Makefile`.
+
+These tests are a good way to validate the implementations once the library build rules are available.
 
 Memory-related functions should also be tested with tools such as:
 
