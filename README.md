@@ -196,16 +196,24 @@ Functions:
 
 # 🛠 Building
 
-This repository currently contains the implementation files and a dedicated test suite under the `tests/` directory. There is no root Makefile in this snapshot, so the library is not built by a default `make` target yet.
+This repository contains the implementation files, a root `Makefile` and a
+dedicated test suite under the `tests/` directory.
 
 The test harness is organised under:
 
 ```text
 tests/Makefile
 tests/mains/
+tests/mains/detailed/
 ```
 
-Once the build rules for the library are added, the expected output artifact will be:
+The default build command is:
+
+```sh
+make
+```
+
+The expected output artifact is:
 
 ```text
 libft.a
@@ -236,9 +244,11 @@ Whenever available, the manual pages should always be considered the primary sou
 
 # 🔍 Testing
 
-The repository includes detailed test sources under `tests/mains/detailed/` and a test harness in `tests/Makefile`.
+The repository includes detailed test sources under `tests/mains/detailed/` and
+a test harness in `tests/Makefile`.
 
-These tests are a good way to validate the implementations once the library build rules are available.
+These tests are a good way to validate the implementations after building the
+library with the root `Makefile`.
 
 Memory-related functions should also be tested with tools such as:
 

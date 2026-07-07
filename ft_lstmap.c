@@ -30,11 +30,33 @@ static void	ft_lstmap_add(t_list **lst, t_list **tail, t_list *new_node)
 ** EN: Cleans the current content and everything built so far.
 */
 static void	ft_lstmap_clear(void *content, t_list **new_lst,
-				void (*del)(void *))
+					void (*del)(void *))
 {
 	if (content)
 		del(content);
 	ft_lstclear(new_lst, del);
+}
+
+/*
+** PT: Cria um no novo com o conteudo transformado por f.
+** EN: Creates a new node with the content transformed by f.
+*/
+static t_list	*ft_lstmap_new(t_list *lst, t_list **new_lst,
+					void *(*f)(void *), void (*del)(void *))
+{
+	void	*content;
+	t_list	*new_node;
+
+	content = f(lst->content);
+	if (!content)
+	{
+		ft_lstclear(new_lst, del);
+		return (NULL);
+	}
+	new_node = ft_lstnew(content);
+	if (!new_node)
+		ft_lstmap_clear(content, new_lst, del);
+	return (new_node);
 }
 
 /*
@@ -46,7 +68,6 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	t_list	*new_node;
 	t_list	*new_lst;
 	t_list	*tail;
-	void	*content;
 
 	new_lst = NULL;
 	tail = NULL;
@@ -54,18 +75,9 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 		return (NULL);
 	while (lst)
 	{
-		content = f(lst->content);
-		if (!content)
-		{
-			ft_lstclear(&new_lst, del);
-			return (NULL);
-		}
-		new_node = ft_lstnew(content);
+		new_node = ft_lstmap_new(lst, &new_lst, f, del);
 		if (!new_node)
-		{
-			ft_lstmap_clear(content, &new_lst, del);
 			return (NULL);
-		}
 		ft_lstmap_add(&new_lst, &tail, new_node);
 		lst = lst->next;
 	}
